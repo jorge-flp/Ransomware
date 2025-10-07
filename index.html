@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WannaCry - O Ataque que Paralisou o Mundo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro {
+            background-color: #fff;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid #c41e3a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .intro h2 {
+            color: #c41e3a;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .intro p {
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        /* Added image container styles with hover effects */
+        .image-container {
+            position: relative;
+            width: 100%;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.7);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(196, 30, 58, 0.95), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .image-container:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .image-overlay h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .image-overlay p {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .featured-image {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .featured-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.3);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .featured-image:hover img {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 12px 30px rgba(196, 30, 58, 0.5);
+        }
+
+        .featured-image figcaption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .topic-card {
+            background-color: #fff;
+            border: 2px solid #c41e3a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Enhanced hover effects for topic cards */
+        .topic-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(196, 30, 58, 0.3);
+            border-color: #8b0000;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .topic-card:hover::before {
+            left: 100%;
+        }
+
+        .topic-header {
+            background-color: #c41e3a;
+            color: white;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.4s ease;
+        }
+
+        .topic-card:hover .topic-header {
+            background-color: #8b0000;
+        }
+
+        .topic-content {
+            padding: 20px;
+            max-height: 100px;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+
+        .topic-card:hover .topic-content {
+            max-height: 2000px;
+            padding: 30px;
+        }
+
+        .topic-content h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .topic-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .topic-content li {
+            margin-bottom: 10px;
+        }
+
+        .topic-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Added image styles within topic cards */
+        .topic-content .card-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .topic-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .expand-hint {
+            text-align: center;
+            color: #c41e3a;
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 10px;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .topic-card:hover .expand-hint {
+            opacity: 0;
+        }
+
+        .timeline {
+            background-color: #f8f8f8;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .timeline h2 {
+            color: #c41e3a;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .timeline-item {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c41e3a;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Added hover effect for timeline items */
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.2);
+            border-left-width: 8px;
+        }
+
+        .timeline-item h3 {
+            color: #c41e3a;
+            margin-bottom: 10px;
+        }
+
+        .warning-box {
+            background-color: #fff5f5;
+            border: 2px solid #c41e3a;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .warning-box h2 {
+            color: #c41e3a;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .warning-box p {
+            font-size: 1.1em;
+        }
+
+        footer {
+            background-color: #8b0000;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        footer .footer-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        footer .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: opacity 0.3s ease;
+        }
+
+        footer .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro, .timeline {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔒 WannaCry</h1>
+        <p>O Ataque Ransomware que Paralisou o Mundo em 2017</p>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <h2>O Que Foi o WannaCry?</h2>
+            <p>
+                Em maio de 2017, o mundo testemunhou um dos maiores ataques cibernéticos já registrados: o WannaCry, 
+                um ransomware que se espalhou rapidamente por redes globais, afetando empresas, governos e instituições 
+                de saúde em mais de 150 países. O impacto foi tão devastador que, em questão de horas, sistemas inteiros 
+                foram paralisados, operações médicas suspensas e bilhões de dólares em prejuízos acumulados.
+            </p>
+            
+            <!-- Added featured image of WannaCry ransom screen -->
+            <figure class="featured-image">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Wana_Decrypt0r_screenshot-UpVJNTA0n3rfskFU1l7p7RrcYqKmrO.png" alt="Tela de resgate do WannaCry mostrando cadeado, cronômetros e valor do resgate">
+                <figcaption>Tela de resgate do WannaCry: "Ooops, your files have been encrypted!"</figcaption>
+            </figure>
+        </div>
+
+        <h2 style="text-align: center; color: #c41e3a; margin-bottom: 30px; font-size: 2em;">
+            Detalhes do Ataque - Passe o Mouse para Expandir
+        </h2>
+
+        <div class="topics-grid">
+            <div class="topic-card">
+                <div class="topic-header">
+                    🦠 Como Funcionava
+                </div>
+                <div class="topic-content">
+                    <h3>Mecanismo de Ataque</h3>
+                    <p>
+                        O WannaCry funcionava como um ransomware com capacidade de worm, ou seja, além de criptografar 
+                        os arquivos das vítimas e exigir pagamento em Bitcoin para liberá-los, ele também se replicava 
+                        automaticamente entre computadores vulneráveis.
+                    </p>
+                    <p>
+                        A vulnerabilidade explorada estava no protocolo SMB (Server Message Block) do Windows, 
+                        especificamente uma falha chamada <strong>EternalBlue</strong>, originalmente descoberta pela 
+                        NSA (Agência de Segurança Nacional dos EUA). Essa ferramenta foi posteriormente vazada por um 
+                        grupo hacker conhecido como Shadow Brokers, tornando-se uma arma acessível a criminosos digitais.
+                    </p>
+                    <p class="expand-hint">↓ Passe o mouse para ver mais ↓</p>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-header">
+                    🖥️ Tela de Resgate
+                </div>
+                <div class="topic-content">
+                    <h3>A Mensagem Ameaçadora</h3>
+                    
+                    <!-- Added ransom screen image -->
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/170513102130-ransomware-wannacry-attack-explained-00002401-e0kB4Slq8jXIgDzeNIfv8JJKUvAwl2.jpg" alt="Mensagem de erro do WannaCry" class="card-image">
+                    
+                    <p>A tela vermelha do WannaCry continha uma mensagem ameaçadora informando ao usuário:</p>
+                    <ul>
+                        <li>Seus arquivos haviam sido criptografados</li>
+                        <li>Um valor de resgate (inicialmente $300 em Bitcoin) era exigido para descriptografia</li>
+                        <li>Havia um cronômetro mostrando o tempo restante antes que o valor do resgate dobrasse</li>
+                        <li>Havia um cronômetro final indicando o tempo antes que os arquivos fossem permanentemente perdidos</li>
+                        <li>Instruções sobre como pagar e links para carteiras Bitcoin para depósito</li>
+                    </ul>
+                    <p>
+                        O texto exibia "Ooops, your important files are encrypted" em vermelho brilhante sobre fundo preto, 
+                        um esquema de cores usado para causar urgência e pânico. A vítima era instruída a encontrar o arquivo 
+                        "@WanaDecyptor@.exe" para tentar recuperar seus dados.
+                    </p>
+                    <p class="expand-hint">↓ Passe o mouse para ver mais ↓</p>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-header">
+                    🌍 Alcance Global
+                </div>
+                <div class="topic-content">
+                    <h3>Impacto Mundial</h3>
+                    
+                    <!-- Added world map showing infection spread -->
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/wannacry_04-768x386-Gd4BhFsHzgfUp0xDq6TqR1aYGLzK5j.png" alt="Mapa mundial mostrando distribuição do ataque WannaCry" class="card-image">
+                    
+                    <p>
+                        O ataque atingiu mais de <strong>150 países</strong> em questão de horas, com alta densidade 
+                        de infecções em regiões da Europa e da Ásia, onde muitas empresas e instituições estavam usando 
+                        sistemas desatualizados.
+                    </p>
+                    <p>
+                        <strong>O mapa mostra:</strong>
+                    </p>
+                    <ul>
+                        <li><strong>Pontos de calor (Heatmaps):</strong> Áreas coloridas que indicam a concentração de infecções em diferentes países</li>
+                        <li><strong>Alcance Global:</strong> A vasta extensão do ataque, com alta densidade de infecções em regiões da Europa e da Ásia</li>
+                    </ul>
+                    <p>
+                        Os mapas demonstram claramente o quão rapidamente o WannaCry, com sua funcionalidade 
+                        de worm que explorava a vulnerabilidade EternalBlue, conseguiu se espalhar pelas redes mundiais 
+                        em apenas um fim de semana.
+                    </p>
+                    <p class="expand-hint">↓ Passe o mouse para ver mais ↓</p>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-header">
+                    🎯 Atribuição do Ataque
+                </div>
+                <div class="topic-content">
+                    <h3>Quem Estava Por Trás?</h3>
+                    <p>
+                        Uma das principais revelações foi a alegação formal, feita pelos governos dos Estados Unidos e 
+                        do Reino Unido, de que a <strong>Coreia do Norte</strong> estaria por trás do WannaCry.
+                    </p>
+                    <p>
+                        O malware teria sido obra do <strong>Grupo Lazarus</strong>, um grupo de hackers com suposta 
+                        ligação com o regime norte-coreano. Essa atribuição elevou o WannaCry de um mero crime 
+                        cibernético a um evento de importância geopolítica.
+                    </p>
+                    <p>
+                        Esta revelação transformou o ataque em uma questão de segurança nacional e relações internacionais, 
+                        demonstrando como ameaças cibernéticas podem ter implicações políticas globais.
+                    </p>
+                    <p class="expand-hint">↓ Passe o mouse para ver mais ↓</p>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-header">
+                    💰 Consequências Financeiras
+                </div>
+                <div class="topic-content">
+                    <h3>Prejuízos Massivos</h3>
+                    <p>
+                        As reportagens destacaram o custo financeiro massivo, estimado em <strong>bilhões de dólares 
+                        globalmente</strong>, resultante da perda de produtividade, interrupção de negócios e custos 
+                        de recuperação.
+                    </p>
+                    <p>
+                        Este foi um lembrete severo de que a cibersegurança não é apenas um problema de TI, mas um 
+                        risco empresarial e social de primeira ordem.
+                    </p>
+                    <p>
+                        Hospitais tiveram que cancelar cirurgias, empresas perderam dados críticos, e governos 
+                        enfrentaram paralisações de serviços essenciais. O impacto foi sentido em todos os setores 
+                        da economia global.
+                    </p>
+                    <p class="expand-hint">↓ Passe o mouse para ver mais ↓</p>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-header">
+                    💻 Sistemas Afetados
+                </div>
+                <div class="topic-content">
+                    <h3>Versões Vulneráveis do Windows</h3>
+                    
+                    <!-- Added CCN-CERT alert image -->
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/wannacry_02-eg3R0W1PL04RPvFM9Lodk4aZqMo72P.png" alt="Alerta do CCN-CERT espanhol sobre o ataque WannaCry" class="card-image">
+                    
+                    <p>
+                        O alerta do <strong>CCN-CERT</strong> (Centro Criptológico Nacional da Espanha) foi emitido em 
+                        12/05/2017 com nível de alerta <strong>"MUY ALTO"</strong> (Muito Alto), confirmando o ataque 
+                        massivo de ransomware.
+                    </p>
+                    <p><strong>Sistemas operacionais Windows vulneráveis:</strong></p>
+                    <ul>
+                        <li>Microsoft Windows Vista SP2</li>
+                        <li>Windows Server 2008 SP2 e R2 SP1</li>
+                        <li>Windows 7</li>
+                        <li>Windows 8.1</li>
+                        <li>Windows RT 8.1</li>
+                        <li>Windows Server 2012 e R2</li>
+                        <li>Windows 10</li>
+                        <li>Windows Server 2016</li>
+                    </ul>
+                    <p>
+                        O alerta mencionou que a Microsoft havia publicado a correção para a vulnerabilidade em 
+                        <strong>14 de março</strong> (dois meses antes do ataque) através do boletim de segurança 
+                        <strong>MS17-010</strong>. A recomendação era atualizar os sistemas imediatamente ou, 
+                        para sistemas sem suporte, isolar a rede ou desligar o equipamento.
+                    </p>
+                    <p class="expand-hint">↓ Passe o mouse para ver mais ↓</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>Linha do Tempo do Ataque</h2>
+            
+            <div class="timeline-item">
+                <h3>14 de Março de 2017</h3>
+                <p>
+                    Microsoft publica a correção (patch MS17-010) para a vulnerabilidade EternalBlue. 
+                    Muitas organizações não aplicaram a atualização, deixando seus sistemas vulneráveis.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>12 de Maio de 2017</h3>
+                <p>
+                    Início do ataque WannaCry. Em questão de horas, o ransomware se espalha por mais de 150 países, 
+                    afetando hospitais, empresas e instituições governamentais. O CCN-CERT da Espanha emite alerta 
+                    de nível "Muito Alto".
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Meses Seguintes</h3>
+                <p>
+                    Atribuição formal à Coreia do Norte (Grupo Lazarus). Análise dos prejuízos bilionários. 
+                    Alertas sobre variantes do WannaCry e a persistência da ameaça em sistemas desatualizados.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Legado Contínuo</h3>
+                <p>
+                    Mesmo após a interrupção da propagação da versão original, variantes do WannaCry ou o exploit 
+                    EternalBlue continuam a ser detectados em redes desatualizadas em vários países, incluindo o Brasil. 
+                    Esta persistência serve como um alerta contínuo sobre a falha em implementar patches de segurança.
+                </p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>⚠️ Lições Aprendidas</h2>
+            <p>
+                A principal lição reconfirmada pelo WannaCry foi a <strong>importância crítica da atualização 
+                imediata de sistemas operacionais</strong> e da implementação de <strong>planos de backup robustos</strong>.
+            </p>
+            <p style="margin-top: 20px;">
+                A cibersegurança não é apenas um problema de TI, mas um <strong>risco empresarial e social</strong> 
+                que requer atenção constante e investimento adequado.
+            </p>
+            <p style="margin-top: 20px;">
+                <strong>Ações Recomendadas:</strong> Atualizar sistemas para a última versão, aplicar correções 
+                de segurança imediatamente, manter backups offline, e educar equipes sobre ameaças cibernéticas.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <h3>Proteja-se Contra Ransomware</h3>
+        <p>Mantenha seus sistemas sempre atualizados</p>
+        <p>Faça backups regulares de seus dados importantes</p>
+        <p>Use soluções de segurança confiáveis</p>
+        <p>Eduque sua equipe sobre ameaças cibernéticas</p>
+        
+        <div class="footer-links">
+            <p style="margin-top: 30px; font-size: 0.9em;">
+                © 2025 - Informações baseadas em pesquisa sobre o ataque WannaCry de 2017
+            </p>
+            <p style="font-size: 0.8em; opacity: 0.7;">
+                Este site é apenas para fins educacionais e informativos
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
